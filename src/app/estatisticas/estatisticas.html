@@ -1,0 +1,27 @@
+<h1>Estatísticas do Jogo</h1>
+<p class="subtitulo">Ranking do squad nas últimas {{ totalPartidas }} partidas</p>
+
+<div class="estatisticas">
+  <section class="painel dados">
+    <h2>Percentual de Capas</h2>
+    <ol>
+      @for (capa of capas; track capa) {
+        <li>{{ capa }}</li>
+      }
+    </ol>
+  </section>
+
+  <section class="painel dados">
+    <h2>Danos Somados</h2>
+    <ol>
+      @for (dano of danos; track dano) {
+        <li>{{ dano }}</li>
+      }
+    </ol>
+  </section>
+</div>
+
+<div class="botoes">
+  <a routerLink="/cadastro" class="botao">Voltar</a>
+  <a routerLink="/home" class="botao">Home</a>
+</div>

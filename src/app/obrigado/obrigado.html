@@ -1,0 +1,15 @@
+<section class="obrigado">
+  <p class="selo">Missão cumprida</p>
+  <h1>Obrigado por se inscrever!</h1>
+
+  @if (nick != '') {
+    <p class="mensagem">Valeu, <strong>{{ nick }}</strong>! Os admins do squad vão analisar seu pedido e entram em contato pelo jogo.</p>
+  } @else {
+    <p class="mensagem">Os admins do squad vão analisar seu pedido e entram em contato pelo jogo.</p>
+  }
+
+  <div class="botoes">
+    <a routerLink="/home" class="botao">Página Inicial</a>
+    <a routerLink="/estatisticas" class="botao botao-contorno">Ver estatísticas</a>
+  </div>
+</section>

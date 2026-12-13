@@ -1,0 +1,116 @@
+.arsenal {
+  --sobreposicao: clamp(14px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px) minmax(0, 1fr);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.foto-squad {
+  grid-column: 2;
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 500px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  padding: 6px;
+  border: 2px solid var(--laranja);
+  background: var(--painel);
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+
+.armas {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.armas-esquerda {
+  align-items: flex-end;
+  margin-right: calc(var(--sobreposicao) * -1);
+}
+
+.armas-direita {
+  align-items: flex-start;
+  margin-left: calc(var(--sobreposicao) * -1);
+}
+
+.armas img {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(255, 165, 0, 0.18));
+  transition: translate 0.3s ease-out, filter 0.3s;
+  animation: sacar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.armas img:hover {
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 18px rgba(255, 165, 0, 0.5));
+}
+
+.armas-esquerda img {
+  --de: 80px;
+}
+
+.armas-esquerda img:nth-child(1) { rotate: 5deg; }
+.armas-esquerda img:nth-child(3) { rotate: -5deg; }
+.armas-esquerda img:hover { translate: -10px 0; }
+
+.armas-direita img {
+  --de: -80px;
+  scale: -1 1;
+}
+
+.armas-direita img:nth-child(1) { rotate: -5deg; }
+.armas-direita img:nth-child(3) { rotate: 5deg; }
+.armas-direita img:hover { translate: 10px 0; }
+
+.armas img:nth-child(1) { animation-delay: 0.35s; }
+.armas img:nth-child(2) { animation-delay: 0.5s; }
+.armas img:nth-child(3) { animation-delay: 0.65s; }
+
+@keyframes sacar {
+  from { opacity: 0; translate: var(--de) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.jogue {
+  margin-top: 56px;
+}
+
+form {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 28px;
+}
+
+form input {
+  margin-bottom: 22px;
+}
+
+form button {
+  width: 100%;
+  margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+  .arsenal {
+    display: block;
+  }
+
+  .armas {
+    display: none;
+  }
+
+  form {
+    padding: 28px 20px;
+  }
+}

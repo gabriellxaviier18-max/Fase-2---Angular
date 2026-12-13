@@ -1,0 +1,67 @@
+<section>
+  <h1>{{ titulo }}</h1>
+
+  <div class="arsenal">
+    <div class="armas armas-esquerda" aria-hidden="true">
+      @for (arma of armasEsquerda; track arma) {
+        <img [src]="arma" alt="">
+      }
+    </div>
+
+    <img class="foto-squad" width="500" height="333" [src]="fotoSquad" alt="Foto do squad Garotos de programa">
+
+    <div class="armas armas-direita" aria-hidden="true">
+      @for (arma of armasDireita; track arma) {
+        <img [src]="arma" alt="">
+      }
+    </div>
+  </div>
+</section>
+
+<section class="jogue">
+  <h1>Jogue conosco!</h1>
+
+  <form class="painel" (ngSubmit)="enviar()" novalidate>
+    <label for="nick">Nick do jogador</label>
+    <input
+      id="nick"
+      name="nick"
+      type="text"
+      placeholder="Digite seu Nick"
+      autocomplete="nickname"
+      [(ngModel)]="nick"
+      (ngModelChange)="limparErro('nick')"
+      [class.invalido]="camposVazios.includes('nick')"
+      [attr.aria-invalid]="camposVazios.includes('nick')">
+
+    <label for="idJogador">ID do jogador</label>
+    <input
+      id="idJogador"
+      name="idJogador"
+      type="number"
+      placeholder="Digite seu ID"
+      [(ngModel)]="idJogador"
+      (ngModelChange)="limparErro('idJogador')"
+      [class.invalido]="camposVazios.includes('idJogador')"
+      [attr.aria-invalid]="camposVazios.includes('idJogador')">
+
+    <button type="submit" [disabled]="enviando">{{ enviando ? 'Enviando...' : 'Enviar' }}</button>
+  </form>
+
+  <div class="botoes">
+    <a routerLink="/cadastro" class="botao">Próxima página</a>
+  </div>
+</section>
+
+<div aria-live="polite">
+  @if (aviso(); as a) {
+    <div class="aviso" [class.aviso-erro]="a.tipo == 'erro'" [attr.role]="a.tipo == 'erro' ? 'alert' : 'status'">
+      <span class="aviso-icone" aria-hidden="true">{{ a.tipo == 'erro' ? '!' : '✓' }}</span>
+      <div class="aviso-texto">
+        <strong>{{ a.titulo }}</strong>
+        <span>{{ a.mensagem }}</span>
+      </div>
+      <button type="button" class="aviso-fechar" aria-label="Fechar aviso" (click)="fecharAviso()">×</button>
+    </div>
+  }
+</div>

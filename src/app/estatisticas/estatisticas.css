@@ -1,0 +1,78 @@
+.subtitulo {
+  margin: -8px 0 0;
+  color: var(--texto-suave);
+}
+
+.estatisticas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.dados {
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 24px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.dados:hover {
+  transform: translateY(-4px);
+  border-color: var(--laranja);
+}
+
+.dados h2 {
+  margin: 0 0 20px;
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--laranja);
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: posicao;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--painel-borda);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  counter-increment: posicao;
+}
+
+li::before {
+  content: counter(posicao, decimal-leading-zero);
+  min-width: 2ch;
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-size: 0.85rem;
+  color: var(--laranja);
+}
+
+li:first-child {
+  border-left-color: var(--laranja);
+  background: rgba(255, 165, 0, 0.1);
+}
+
+li:first-child::after {
+  content: "MVP";
+  margin-left: auto;
+  padding: 2px 8px;
+  background: var(--laranja);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}

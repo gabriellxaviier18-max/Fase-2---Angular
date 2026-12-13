@@ -1,0 +1,87 @@
+<h1>Cadastro de Jogadores</h1>
+
+<div class="conteudo">
+  <form class="painel campos" (ngSubmit)="adicionar()" novalidate>
+    <div class="campo">
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" type="text" placeholder="Nome"
+        [(ngModel)]="nome" (ngModelChange)="limparErro('Nome')"
+        [class.invalido]="camposVazios.includes('Nome')"
+        [attr.aria-invalid]="camposVazios.includes('Nome')">
+    </div>
+
+    <div class="campo">
+      <label for="kills">Kills</label>
+      <input id="kills" name="kills" type="number" min="0" placeholder="Kills"
+        [(ngModel)]="kills" (ngModelChange)="limparErro('Kills')"
+        [class.invalido]="camposVazios.includes('Kills')"
+        [attr.aria-invalid]="camposVazios.includes('Kills')">
+    </div>
+
+    <div class="campo">
+      <label for="mortes">Mortes</label>
+      <input id="mortes" name="mortes" type="number" min="0" placeholder="Mortes"
+        [(ngModel)]="mortes" (ngModelChange)="limparErro('Mortes')"
+        [class.invalido]="camposVazios.includes('Mortes')"
+        [attr.aria-invalid]="camposVazios.includes('Mortes')">
+    </div>
+
+    <div class="campo">
+      <label for="assistencias">Assistências</label>
+      <input id="assistencias" name="assistencias" type="number" min="0" placeholder="Assistências"
+        [(ngModel)]="assistencias" (ngModelChange)="limparErro('Assistências')"
+        [class.invalido]="camposVazios.includes('Assistências')"
+        [attr.aria-invalid]="camposVazios.includes('Assistências')">
+    </div>
+
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <h2>Desempenho das Últimas três Partidas</h2>
+  <p>A seguir tabela com os dados: kills, mortes, assistência e K/D de cada jogador</p>
+
+  <div class="tabela-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nome</th>
+          <th scope="col">Kills</th>
+          <th scope="col">Mortes</th>
+          <th scope="col">Assist.</th>
+          <th scope="col">K/D</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (jogador of jogadores; track $index) {
+          <tr [class.novo]="$last && jogador.nome == novoJogador">
+            <td>{{ jogador.nome }}</td>
+            <td>{{ jogador.kills }}</td>
+            <td>{{ jogador.mortes }}</td>
+            <td>{{ jogador.assistencias }}</td>
+            <td>{{ calcularKd(jogador) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="total">Jogadores no placar: <strong>{{ jogadores.length }}</strong></p>
+</div>
+
+<div class="botoes">
+  <a routerLink="/home" class="botao">Voltar</a>
+  <a routerLink="/estatisticas" class="botao">Próxima página</a>
+</div>
+
+<div aria-live="polite">
+  @if (aviso(); as a) {
+    <div class="aviso" [class.aviso-erro]="a.tipo == 'erro'" [attr.role]="a.tipo == 'erro' ? 'alert' : 'status'">
+      <span class="aviso-icone" aria-hidden="true">{{ a.tipo == 'erro' ? '!' : '✓' }}</span>
+      <div class="aviso-texto">
+        <strong>{{ a.titulo }}</strong>
+        <span>{{ a.mensagem }}</span>
+      </div>
+      <button type="button" class="aviso-fechar" aria-label="Fechar aviso" (click)="fecharAviso()">×</button>
+    </div>
+  }
+</div>

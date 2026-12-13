@@ -1,0 +1,40 @@
+.obrigado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.selo {
+  margin: 0 0 12px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+}
+
+.mensagem {
+  max-width: 520px;
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.mensagem strong {
+  color: var(--laranja);
+}
+
+.botao-contorno {
+  background: transparent;
+  color: var(--laranja);
+  box-shadow: inset 0 0 0 2px var(--laranja);
+}
+
+.botao-contorno:hover {
+  background: rgba(255, 165, 0, 0.12);
+}
